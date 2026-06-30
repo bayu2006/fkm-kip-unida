@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply font-sans bg-surface text-navy antialiased; }
+  h1,h2,h3,h4,h5,h6 { @apply font-semibold text-navy; }
+  a { @apply transition-colors duration-200; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-navy text-white px-5 py-2.5 rounded-xl font-semibold text-sm
+           hover:bg-navy-light active:bg-navy-dark transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-gold {
+    @apply bg-gold text-navy-dark px-5 py-2.5 rounded-xl font-semibold text-sm
+           hover:bg-gold-dark active:scale-95 transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-outline {
+    @apply border-2 border-navy text-navy px-5 py-2.5 rounded-xl font-semibold text-sm
+           hover:bg-navy hover:text-white transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-shadow duration-300;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-blue  { @apply badge bg-blue-100 text-blue-700; }
+  .badge-green { @apply badge bg-green-100 text-green-700; }
+  .badge-gold  { @apply badge bg-yellow-100 text-yellow-700; }
+  .badge-red   { @apply badge bg-red-100 text-red-700; }
+  .badge-gray  { @apply badge bg-gray-100 text-gray-600; }
+  .input-field {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-navy
+           focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all;
+  }
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-navy mb-1;
+  }
+  .section-sub {
+    @apply text-muted text-sm md:text-base mb-8;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f4f6fb; }
+::-webkit-scrollbar-thumb { background: #c9a84c55; border-radius: 6px; }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Fade-in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .4s ease both; }
